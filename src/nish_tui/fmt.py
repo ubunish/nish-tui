@@ -1,9 +1,14 @@
 """nish-fmt: recolour a command's terminal output with the nish-tui palette.
 
 Reads lines from stdin, runs each through :class:`LineFormatter`, and writes the
-styled result to stdout. The canonical use is a pipe::
+styled result to stdout. There are two front-ends. The canonical one is a pipe::
 
     ros2 launch fm_bringup demo.launch.py 2>&1 | nish-fmt
+
+The other runs a command under a pty, which captures stderr and stops the child
+from block-buffering when it sees a pipe::
+
+    nish-fmt -- ros2 launch fm_bringup demo.launch.py
 
 Colour follows the palette's safety rules: ``--no-color`` forces it off, and it
 auto-disables when stdout is not a TTY, so ``nish-fmt | grep`` stays clean.
@@ -17,6 +22,7 @@ from typing import IO, Sequence
 
 from nish_tui.ansi import color_enabled
 from nish_tui.formatter import LineFormatter
+from nish_tui.pty_runner import run_pty
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -24,6 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="nish-fmt",
         description="Recolour terminal output with the nish-tui palette.",
+        epilog="Pipe form: cmd | nish-fmt    Wrapper form: nish-fmt -- cmd",
     )
     parser.add_argument(
         "--compact",
@@ -41,6 +48,11 @@ def build_parser() -> argparse.ArgumentParser:
         dest="color",
         action="store_false",
         help="never emit colour, even on a TTY",
+    )
+    parser.add_argument(
+        "command",
+        nargs=argparse.REMAINDER,
+        help="-- followed by a command to run under a pty instead of reading stdin",
     )
     return parser
 
@@ -61,6 +73,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         compact=args.compact,
         separators=args.separators,
     )
+
+    # argparse.REMAINDER keeps the literal "--", strip it to get the command.
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if command:
+        return run_pty(command, formatter)
+
     run_pipe(formatter, sys.stdin, sys.stdout)
     return 0
 
