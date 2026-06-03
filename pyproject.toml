@@ -6,7 +6,6 @@ build-backend = "hatchling.build"
 name = "nish-tui"
 version = "0.1.0"
 description = "A small Textual design system: semantic palette, theme, and core widgets."
-readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Nishalan Govender", email = "nish@ubundi.co.za" }]

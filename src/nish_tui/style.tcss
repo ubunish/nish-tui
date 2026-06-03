@@ -1,0 +1,38 @@
+/* nish-tui base stylesheet.
+ *
+ * References the palette CSS variables ($nt-*). Load it by calling
+ * nish_tui.apply(YourApp), which both registers the variables and appends
+ * this file to the app's CSS_PATH.
+ */
+
+Screen {
+    background: $nt-bg;
+    color: $nt-text;
+}
+
+/* Text-emphasis utilities. */
+.nt-muted {
+    color: $nt-muted;
+}
+
+.nt-accent {
+    color: $nt-accent;
+}
+
+/* Log severity colours — applied per line by LogView. */
+.nt-debug {
+    color: $nt-debug;
+}
+
+.nt-info {
+    color: $nt-info;
+}
+
+.nt-warn {
+    color: $nt-warn;
+}
+
+.nt-error {
+    color: $nt-error;
+    text-style: bold;
+}

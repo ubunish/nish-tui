@@ -3,7 +3,23 @@
 Importing this package never touches a terminal, so consumers can probe for it
 with a plain ``import nish_tui`` and fall back when it is absent.
 
-Public surface is wired up as the palette, theme, and widgets land. See README.
+Public surface:
+    PALETTE        - semantic colour tokens (token name -> hex).
+    css_variables  - palette as Textual CSS variables ($nt-token -> hex).
+    STYLE_TCSS     - path to the bundled stylesheet.
+    apply          - merge the palette + stylesheet into a Textual App subclass.
+
+Core widgets (BorderedPanel, LogView, Header) join the surface as they land.
 """
+
+from nish_tui.palette import PALETTE, css_variables
+from nish_tui.theme import STYLE_TCSS, apply
+
+__all__ = [
+    "PALETTE",
+    "css_variables",
+    "STYLE_TCSS",
+    "apply",
+]
 
 __version__ = "0.1.0"
