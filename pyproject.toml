@@ -16,6 +16,9 @@ dependencies = ["textual>=0.74"]
 [project.optional-dependencies]
 test = ["pytest", "pytest-textual-snapshot"]
 
+[project.scripts]
+nish-fmt = "nish_tui.fmt:main"
+
 [project.urls]
 Homepage = "https://github.com/ubunish/nish-tui"
 
