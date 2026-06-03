@@ -83,6 +83,64 @@ Tokens are exposed as Textual CSS variables under an `nt-` prefix (`$nt-bg`,
 Read tokens from Python via `nish_tui.PALETTE` (token → hex) or
 `nish_tui.css_variables()` (prefixed name → hex).
 
+## nish-fmt
+
+`nish-fmt` extends the palette from interactive Textual apps to plain streaming
+output. Pipe any command through it and the same severity tokens colour-code the
+lines, with labelled separators when the log source changes. It recolours only —
+it never deletes text — so it is safe on arbitrary output.
+
+Two front-ends. The pipe is the simple case:
+
+```bash
+ros2 launch fm_bringup demo.launch.py 2>&1 | nish-fmt
+```
+
+The wrapper runs a command under a pseudo-terminal. Use it when the child
+buffers because it sees a pipe, or logs to stderr — `ros2 launch` and `python`
+do both. The pty makes the child believe it owns a terminal, so it line-buffers
+as usual and both streams are captured. The child's exit code is forwarded:
+
+```bash
+nish-fmt -- ros2 launch fm_bringup demo.launch.py
+```
+
+Before and after:
+
+```
+[talker-1] [INFO] [1699999.123] [talker]: Publishing: 'Hello 4'
+```
+
+```
+── talker-1 ───────────────────────────────────────────────
+[INFO] Publishing: 'Hello 4'          # --compact, INFO in green
+```
+
+### Flags
+
+| Flag | Effect |
+| --- | --- |
+| `--compact` | Strip redundant ROS node tags and timestamps, keeping the level. |
+| `--no-separator` | Suppress the labelled rules emitted on a source-tag change. |
+| `--no-color` | Never emit colour, even on a TTY. |
+
+Colour is also suppressed automatically when `NO_COLOR` is set or when stdout is
+not a TTY, so `nish-fmt | grep` stays free of escape codes.
+
+### Severity grammar
+
+The level is matched only where it is structural — a bracketed `[LEVEL]`
+anywhere in the line, or a `LEVEL:` / bare `LEVEL` at the line start. Prose like
+"an ERROR occurred" mid-sentence is left untouched. Synonyms fold to the four
+palette severity tokens:
+
+| Input | Token | Colour |
+| --- | --- | --- |
+| `TRACE`, `DEBUG` | `debug` | grey |
+| `INFO` | `info` | green |
+| `WARN`, `WARNING` | `warn` | amber |
+| `ERR`, `ERROR`, `CRITICAL`, `FATAL` | `error` | red |
+
 ## Development
 
 ```bash
