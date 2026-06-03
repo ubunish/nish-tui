@@ -17,7 +17,7 @@ dependencies = ["textual>=0.74"]
 test = ["pytest", "pytest-textual-snapshot"]
 
 [project.urls]
-Homepage = "https://github.com/nishalan/nish-tui"
+Homepage = "https://github.com/ubunish/nish-tui"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nish_tui"]
