@@ -11,7 +11,7 @@ edit re-themes everything.
 ## Install
 
 ```bash
-pip install nish-tui
+uv pip install nish-tui
 ```
 
 Requires Python 3.10+ and Textual 0.74+.
@@ -46,7 +46,7 @@ call: `nish_tui.apply(MyApp)`.
 See the design system live:
 
 ```bash
-python -m nish_tui.demo
+uv run -m nish_tui.demo
 ```
 
 ## Widgets
@@ -144,9 +144,9 @@ palette severity tokens:
 ## Development
 
 ```bash
-pip install -e ".[test]"
-pytest                      # unit + snapshot tests
-pytest --snapshot-update    # refresh the widget snapshot after a visual change
+uv pip install -e ".[test]"
+uv run pytest                   # unit + snapshot tests
+uv run pytest --snapshot-update # refresh the widget snapshot after a visual change
 ```
 
 ## License
