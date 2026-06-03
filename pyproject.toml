@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nish-tui"
+version = "0.1.0"
+description = "A small Textual design system: semantic palette, theme, and core widgets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Nishalan Govender", email = "nish@ubundi.co.za" }]
+keywords = ["textual", "tui", "design-system", "theme"]
+dependencies = ["textual>=0.74"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-textual-snapshot"]
+
+[project.urls]
+Homepage = "https://github.com/nishalan/nish-tui"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nish_tui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
