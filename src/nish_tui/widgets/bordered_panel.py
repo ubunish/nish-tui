@@ -23,6 +23,11 @@ class BorderedPanel(Container):
         height: auto;
         padding: 0 1;
     }}
+
+    /* The focused panel is the one thing on screen wearing the hot blue. */
+    BorderedPanel:focus-within {{
+        border: round {PALETTE['focus']};
+    }}
     """
 
     def __init__(self, *children, title: str = "", **kwargs) -> None:

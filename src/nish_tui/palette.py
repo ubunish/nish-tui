@@ -1,13 +1,18 @@
 """Semantic colour palette for nish-tui.
 
 The palette is the design-system contract: every widget, stylesheet, and
-downstream consumer (fm-tui, the shell prompt) refers to these token names
-rather than raw hex, so a single edit here re-themes everything.
+downstream consumer (fm-tui, the shell prompt, the Ghostty theme) refers to
+these token names rather than raw hex, so a single edit here re-themes
+everything.
 
 Tokens are exposed as Textual CSS variables under an ``nt-`` prefix
 (``$nt-bg``, ``$nt-accent``, ...). The prefix keeps them clear of Textual's
 own design tokens (``$surface``, ``$text``, ``$accent``), which share names
 but carry different values.
+
+The values below are the "arc reactor" ramp: a near-black base, cool steel
+surfaces, and a single electric cyan carrying every accent. Pop comes from
+using one saturated colour sparingly, not from many.
 """
 
 from __future__ import annotations
@@ -15,19 +20,20 @@ from __future__ import annotations
 # Token -> hex. Grouped: structural, text, accent, then log severities.
 PALETTE: dict[str, str] = {
     # Structural
-    "bg": "#0d1117",       # app background — deepest layer
-    "surface": "#161b22",  # panels and cards sitting above the background
-    "border": "#30363d",   # hairline dividers and panel edges
+    "bg": "#05070d",       # app background — deepest layer
+    "surface": "#0b1017",  # panels and cards sitting above the background
+    "border": "#16202b",   # hairline dividers and panel edges
     # Text
-    "text": "#e6edf3",     # primary foreground
-    "muted": "#8b949e",    # secondary / de-emphasised text
+    "text": "#dde7f0",     # primary foreground
+    "muted": "#5c6b7d",    # secondary / de-emphasised text
     # Accent
-    "accent": "#58a6ff",   # focus, links, selected state
+    "accent": "#33e1ff",   # links, titles, selected state
+    "focus": "#2f81ff",    # the focused element — hotter than accent
     # Log severities — ordered low to high signal
-    "debug": "#8b949e",    # grey, blends with muted
-    "info": "#3fb950",     # green
-    "warn": "#d29922",     # amber
-    "error": "#f85149",    # red
+    "debug": "#5c6b7d",    # grey, blends with muted
+    "info": "#2ee6a8",     # mint
+    "warn": "#ffb339",     # amber
+    "error": "#ff4d6d",    # red
 }
 
 # CSS variable namespace prefix.

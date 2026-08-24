@@ -7,7 +7,7 @@ from nish_tui.palette import PALETTE
 
 
 def test_hex_to_rgb_splits_channels():
-    assert hex_to_rgb("#0d1117") == (13, 17, 23)
+    assert hex_to_rgb("#05070d") == (5, 7, 13)
     # Leading hash is optional.
     assert hex_to_rgb("ffffff") == (255, 255, 255)
 

@@ -11,6 +11,7 @@ EXPECTED_TOKENS = {
     "text",
     "muted",
     "accent",
+    "focus",
     "debug",
     "info",
     "warn",

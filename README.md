@@ -69,16 +69,17 @@ Tokens are exposed as Textual CSS variables under an `nt-` prefix (`$nt-bg`,
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `bg` | `#0d1117` | App background. |
-| `surface` | `#161b22` | Panels and cards. |
-| `border` | `#30363d` | Dividers and panel edges. |
-| `text` | `#e6edf3` | Primary foreground. |
-| `muted` | `#8b949e` | Secondary text. |
-| `accent` | `#58a6ff` | Focus, links, selection. |
-| `debug` | `#8b949e` | Log: debug. |
-| `info` | `#3fb950` | Log: info. |
-| `warn` | `#d29922` | Log: warn. |
-| `error` | `#f85149` | Log: error. |
+| `bg` | `#05070d` | App background. |
+| `surface` | `#0b1017` | Panels and cards. |
+| `border` | `#16202b` | Dividers and panel edges. |
+| `text` | `#dde7f0` | Primary foreground. |
+| `muted` | `#5c6b7d` | Secondary text. |
+| `accent` | `#33e1ff` | Links, titles, selection. |
+| `focus` | `#2f81ff` | The focused element. |
+| `debug` | `#5c6b7d` | Log: debug. |
+| `info` | `#2ee6a8` | Log: info. |
+| `warn` | `#ffb339` | Log: warn. |
+| `error` | `#ff4d6d` | Log: error. |
 
 Read tokens from Python via `nish_tui.PALETTE` (token → hex) or
 `nish_tui.css_variables()` (prefixed name → hex).
